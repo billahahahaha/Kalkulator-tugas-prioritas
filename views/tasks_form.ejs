@@ -1,0 +1,30 @@
+<section>
+  <h2>Tambah Tugas Baru</h2>
+  <form action="/tasks" method="POST" class="form-card">
+    <label>Nama Tugas
+      <input type="text" name="namaTugas" required>
+    </label>
+
+    <label>Mata Kuliah
+      <input type="text" name="mataKuliah">
+    </label>
+
+    <label>Deadline
+      <input type="date" name="deadline" required>
+    </label>
+
+    <label>Tingkat Kesulitan (1–5)
+      <input type="number" name="tingkatKesulitan" min="1" max="5" required>
+    </label>
+
+    <label>Bobot Nilai (1–5)
+      <input type="number" name="bobotNilai" min="1" max="5" required>
+    </label>
+
+    <label>Estimasi Waktu (jam)
+      <input type="number" name="estimasiWaktu" min="1">
+    </label>
+
+    <button type="submit" class="btn primary">Simpan Tugas</button>
+  </form>
+</section>

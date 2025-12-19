@@ -1,0 +1,21 @@
+{
+  "name": "kalkulator-prioritas-tugas",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+  "start": "node app.js",
+  "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "ejs": "^3.1.10",
+    "express-ejs-layouts": "^2.5.1",
+    "body-parser": "^1.20.3",
+    "sequelize": "^6.37.7",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
+

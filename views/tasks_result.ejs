@@ -1,0 +1,59 @@
+<section>
+  <h2>Daftar Tugas</h2>
+
+  <form action="/tasks/calculate" method="POST" style="margin-bottom:16px;">
+    <button type="submit" class="btn primary">Hitung Prioritas</button>
+  </form>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Nama Tugas</th>
+        <th>Mata Kuliah</th>
+        <th>Deadline</th>
+        <th>Kesulitan</th>
+        <th>Bobot Nilai</th>
+        <th>Skor</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (tasks && tasks.length > 0) { %>
+        <% tasks.forEach(function(t) {
+             let rank = '-';
+             let skor = t.skorPrioritas;
+             let cssClass = '';
+             if (rankedTasks) {
+               const found = rankedTasks.find(r => r.id === t.id);
+               if (found) {
+                 rank = found.rank;
+                 skor = found.skorPrioritas;
+                 if (skor > 0.6) cssClass = 'high-priority';
+                 else if (skor > 0.4) cssClass = 'medium-priority';
+               }
+             }
+        %>
+        <tr class="<%= cssClass %>">
+          <td><%= rank %></td>
+          <td><%= t.namaTugas %></td>
+          <td><%= t.mataKuliah %></td>
+          <td><%= t.deadline %></td>
+          <td><%= t.tingkatKesulitan %></td>
+          <td><%= t.bobotNilai %></td>
+          <td><%= skor ? skor.toFixed(4) : '-' %></td>
+          <td>
+            <form action="/tasks/<%= t.id %>/delete" method="POST" onsubmit="return confirm('Hapus tugas ini?');">
+              <button type="submit" class="btn danger">Hapus</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      <% } else { %>
+        <tr>
+          <td colspan="8">Belum ada tugas, coba tambah dulu.</td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</section>
